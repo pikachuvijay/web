@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKATSUKI - Men's & Women's Wear</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="d-flex justify-content-between align-items-center p-3 px-4 shadow sticky-top bg-dark">
+    <a href="#home" class="logo text-decoration-none">AKATSUKI</a>
+    <nav>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shirt">Shirt</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tshirt">T-shirt</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pant">Pant</a></li>
+        <li class="nav-item"><a class="nav-link" href="#women">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="myorders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div>
+      <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-light btn-sm">Sign-up</a>
+    </div>
+  </header>
+<!-- HERO CAROUSEL (infinite, clickable slides link to discounted products) -->
+<div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="3000" data-bs-wrap="true">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <a href="#tshirt-meditation" class="d-block w-100 text-decoration-none text-light">
+        <div style="background: url('tshirt1.jpg') center/cover; height: 320px; display:flex; align-items:center; justify-content:flex-start; padding:40px;">
+          <div>
+            <h2 style="font-size:30px"><span class="highlight">New</span> T-shirt Deals</h2>
+            <p style="max-width:420px">Up to 20% off on selected tees — click to shop the deal.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="carousel-item">
+      <a href="#pant-brown" class="d-block w-100 text-decoration-none text-light">
+        <div style="background: url('pant1.jpg') center/cover; height: 320px; display:flex; align-items:center; justify-content:flex-start; padding:40px;">
+          <div>
+            <h2 style="font-size:30px">Pants Sale</h2>
+            <p style="max-width:420px">Stylish trousers at special prices — click to jump to the product.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="carousel-item">
+      <a href="#shirt-nebula" class="d-block w-100 text-decoration-none text-light">
+        <div style="background: url('nebulashirt.jpg') center/cover; height: 320px; display:flex; align-items:center; justify-content:flex-start; padding:40px;">
+          <div>
+            <h2 style="font-size:30px">Shirts Spotlight</h2>
+            <p style="max-width:420px">Featured shirts with limited-time discounts — click to view.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+<div style="height:100px;"></div>
+
+
+
+<section class="about-section">
+  <h2>About AKATSUKI</h2>
+  <div style="height:50px;"></div>
+  <div class="about-content">
+    <div class="about-image">
+      <img src="introimage.jpg" alt="About AKATSUKI Mens Wear">
+    </div>
+    <div class="about-text">
+      <h3>Our Story</h3>
+      <div style="height:50px;"></div>
+      <p>
+        <h5>At AKATSUKI, we are passionate about crafting high-quality garments that reflect your unique style.
+        Our journey began with a simple vision to create comfortable and stylish clothing for everyone.</h5>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div style="height:100px;"></div>
+
+
+    <!-- Infinity Roller -->
+    <section id="home" class="mb-5">
+      <h2 class="text-center mb-3">NEW ARRIVALS</h2>
+      <div style="height:100px;"></div>
+      <div class="roller">
+        <div class="roller-track">
+          <a class="roller-item" href="#shirt" aria-label="View shirts" style="background-image: url('shirt1.jpg');"></a>
+          <a class="roller-item" href="#pant-brown" aria-label="View brown pant" style="background-image: url('pant1.jpg');"></a>
+          <a class="roller-item" href="#tshirt-meditation" aria-label="View meditation t-shirt" style="background-image: url('tshirt1.jpg');"></a>
+          <a class="roller-item" href="#shirt-nebula" aria-label="View nebula shirt" style="background-image: url('nebulashirt.jpg');"></a>
+          <a class="roller-item" href="#shirt" aria-label="View shirts" style="background-image: url('orangeshirt.jpg');"></a>
+          <a class="roller-item" href="#tshirt" aria-label="View t-shirts" style="background-image: url('tshirt2.jpg');"></a>
+          <a class="roller-item" href="#pant" aria-label="View pants" style="background-image: url('pant2.jpg');"></a>
+          <a class="roller-item" href="#tshirt" aria-label="View t-shirts" style="background-image: url('tshirt2.jpg');"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHIRTS -->
+    <section id="shirt" class="mb-5">
+      <h2 class="text-center">Shirts</h2><div style="height:50px;"></div>
+      <div class="row g-4">
+        <!-- SHIRT 1 -->
+        <div class="col-md-4">
+          <div class="product-card" id="shirt-nebula">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <span class="discount-badge">10% OFF</span>
+            <img src="nebulashirt.jpg" alt="Casual Shirt" class="img-fluid mb-2">
+            <h3>Nebula printed Shirt</h3>
+            <p>₹599</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Nebula printed Shirt', '599', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- SHIRT 2 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="orangeshirt.jpg" alt="Formal Shirt" class="img-fluid mb-2">
+            <h3>Orange fox printed Shirt</h3>
+            <p>₹699</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Orange fox printed Shirt', '699', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- SHIRT 3 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="shirt1.jpg" alt="Party Shirt" class="img-fluid mb-2">
+            <h3>Old age printed Shirt</h3>
+            <p>₹799</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Old age printed Shirt', '799', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- T-SHIRTS -->
+    <section id="tshirt" class="mb-5">
+      <h2 class="text-center">T-shirts</h2><div style="height:50px;"></div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="product-card" id="tshirt-meditation">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <span class="discount-badge">20% OFF</span>
+            <img src="tshirt1.jpg" alt="Graphic Tee" class="img-fluid mb-2">
+            <h3>Meditation T-shirt</h3>
+            <p>₹499</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Meditation T-shirt', '499', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="tshirt2.jpg" alt="Plain T-shirt" class="img-fluid mb-2">
+            <h3>kalari T-shirt</h3>
+            <p>₹399</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('kalari T-shirt', '399', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="tshirt3.jpg" alt="Oversized Tee" class="img-fluid mb-2">
+            <h3>Dope T-shirt</h3>
+            <p>₹599</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Dope T-shirt', '599', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTS -->
+    <section id="pant" class="mb-5">
+      <h2 class="text-center">Pants</h2><div style="height:50px;"></div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="product-card" id="pant-brown">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <span class="discount-badge">15% OFF</span>
+            <img src="pant1.jpg" alt="Denim Jeans" class="img-fluid mb-2">
+            <h3>Brown cotton Jeans</h3>
+            <p>₹999</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Brown cotton Jeans', '999', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="pant2.jpg" alt="Cotton Pants" class="img-fluid mb-2">
+            <h3> Blue Cotton Jeans</h3>
+            <p>₹899</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Blue Cotton Jeans', '899', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+            <img src="pant3.jpg" alt="Cargo Pants" class="img-fluid mb-2">
+            <h3>Black cotton Jeans</h3>
+            <p>₹1099</p>
+            <select class="form-select mb-1 size-selector">
+              <option>Select Size</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+            <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Black cotton Jeans', '1099', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- WOMEN'S COLLECTION (mirrors Men's sections) -->
+    <section id="women" class="mb-5">
+      <h2 class="text-center mb-3">WOMEN'S COLLECTION</h2>
+      <div style="height:50px;"></div>
+
+      <!-- Women's Shirts -->
+      <section class="mb-5">
+        <h3 class="text-center">Shirts</h3><div style="height:30px"></div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenshirt1.jpg" alt="Floral Shirt" class="img-fluid mb-2">
+              <h3>Floral Satin Shirt</h3>
+              <p>₹699</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Floral Satin Shirt', '699', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenshirt2.jpg" alt="Chiffon Shirt" class="img-fluid mb-2">
+              <h3>Chiffon Printed Shirt</h3>
+              <p>₹799</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Chiffon Printed Shirt', '799', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenshirt3.jpg" alt="Elegant Shirt" class="img-fluid mb-2">
+              <h3>Elegant Rayon Shirt</h3>
+              <p>₹899</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Elegant Rayon Shirt', '899', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Women's T-shirts -->
+      <section class="mb-5">
+        <h3 class="text-center">T-shirts</h3><div style="height:30px"></div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womentshirt1.jpg" alt="Graphic Tee" class="img-fluid mb-2">
+              <h3>Boho Graphic Tee</h3>
+              <p>₹499</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Boho Graphic Tee', '499', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womentshirt2.jpg" alt="Plain Tee" class="img-fluid mb-2">
+              <h3>Classic Fit Tee</h3>
+              <p>₹399</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Classic Fit Tee', '399', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womentshirt3.jpg" alt="Longline Tee" class="img-fluid mb-2">
+              <h3>Relaxed Longline Tee</h3>
+              <p>₹549</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Relaxed Longline Tee', '549', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Women's Pants -->
+      <section class="mb-5">
+        <h3 class="text-center">Pants</h3><div style="height:30px"></div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenpant1.jpg" alt="Slim Pants" class="img-fluid mb-2">
+              <h3>High-waist Slim Pants</h3>
+              <p>₹899</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('High-waist Slim Pants', '899', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenpant2.jpg" alt="Wide-leg Pants" class="img-fluid mb-2">
+              <h3>Wide-leg Trousers</h3>
+              <p>₹999</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Wide-leg Trousers', '999', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card">
+              <button class="wishlist-icon" onclick="toggleWishlist(this)" title="Add to Wishlist"><i class="bi bi-heart"></i></button>
+              <img src="womenpant3.jpg" alt="Culottes" class="img-fluid mb-2">
+              <h3>Comfort Culottes</h3>
+              <p>₹949</p>
+              <select class="form-select mb-1 size-selector">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <input type="number" min="1" value="1" class="form-control mb-2 qty-selector">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="addToCart('Comfort Culottes', '949', this.closest('.product-card').querySelector('.size-selector'), this.closest('.product-card').querySelector('.qty-selector'))"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+                <button class="btn btn-success btn-sm"><i class="bi bi-bag-check-fill"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  <footer class="bg-dark text-light text-center p-4 mt-5">
+    <div class="container">
+      <p class="mb-1"><i class="bi bi-telephone"></i> Contact us: <a href="tel:+919999999999" class="text-light text-decoration-underline">+91-9999999999</a></p>
+      <p class="mb-1">
+        Follow us:
+        <a href="#" class="text-light text-decoration-underline">Instagram</a> |
+        <a href="#" class="text-light text-decoration-underline">Facebook</a> |
+        <a href="#" class="text-light text-decoration-underline">Twitter</a>
+      </p>
+      <p class="mb-0">&copy; 2025 AKATSUKI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Cart & Wishlist Management
+    const CART_KEY = 'akatsuki_cart';
+    const WISHLIST_KEY = 'akatsuki_wishlist';
+
+    // Add to cart function (called by product cards)
+    function addToCart(productName, price, sizeSelector, quantitySelector) {
+      const size = sizeSelector.value;
+      const quantity = parseInt(quantitySelector.value);
+      
+      if (!size || size === 'Select Size') {
+        alert('Please select a size');
+        return;
+      }
+      
+      const cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      const imageElement = sizeSelector.closest('.product-card').querySelector('img');
+      const imageSrc = imageElement.src;
+      
+      const existingItem = cart.find(item => item.name === productName && item.size === size);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name: productName, price: parseInt(price), size, quantity, image: imageSrc });
+      }
+      
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      alert(`${productName} added to cart!`);
+    }
+
+    // Toggle wishlist
+    function toggleWishlist(button) {
+      const productCard = button.closest('.product-card');
+      const productName = productCard.querySelector('h3').textContent;
+      const priceText = productCard.querySelector('p').textContent.replace('₹', '').replace(',', '');
+      const price = parseInt(priceText);
+      const image = productCard.querySelector('img').src;
+
+      const wishlist = JSON.parse(localStorage.getItem(WISHLIST_KEY)) || [];
+      const existingIndex = wishlist.findIndex(item => item.name === productName);
+      
+      if (existingIndex > -1) {
+        wishlist.splice(existingIndex, 1);
+        button.classList.remove('active');
+      } else {
+        wishlist.push({ name: productName, price, image });
+        button.classList.add('active');
+      }
+      
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+    }
+
+    // Initialize wishlist hearts on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const wishlist = JSON.parse(localStorage.getItem(WISHLIST_KEY)) || [];
+      const hearts = document.querySelectorAll('.wishlist-icon');
+      hearts.forEach(heart => {
+        const productName = heart.closest('.product-card').querySelector('h3').textContent;
+        if (wishlist.some(item => item.name === productName)) {
+          heart.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

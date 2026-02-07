@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+  --dark-blue: #0b1a33;
+  --blackish: #050c1a;
+  --accent: #ff5100;
+  --accent-dark: #c14100;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  background: var(--dark-blue);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Discount badge */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #dc3545; /* bootstrap danger */
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  z-index: 5;
+}
+
+/* Wishlist heart icon */
+.wishlist-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.wishlist-icon:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.wishlist-icon.active {
+  color: #ff5100;
+}
+
+.product-card { position: relative; }
+
+/* Header */
+header {
+  background: var(--blackish);
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: var(--accent);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.nav-link {
+  color: var(--white) !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.btn-outline-light {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.btn-light {
+  background-color: var(--accent);
+  border: none;
+}
+
+.btn-light:hover {
+  background-color: var(--accent-dark);
+  color: var(--white);
+}
+
+/* Roller */
+.roller {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin-bottom: 2rem;
+}
+
+.roller-track {
+  display: flex;
+  width: auto; /* allow JS to duplicate items for seamless loop */
+  animation: scroll 30s linear infinite;
+}
+
+/* Pause the infinite roller when hovering */
+.roller:hover .roller-track {
+  animation-play-state: paused;
+}
+
+.roller-item {
+  width: 220px;
+  height: 200px;
+  margin-right: 10px;
+  background: #333 url('placeholder.jpg') center/cover no-repeat;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.roller-item { cursor: pointer; }
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50%)); }
+}
+
+/* Product Card */
+.product-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Make anchored product cards visible below the sticky header */
+.product-card {
+  scroll-margin-top: 100px;
+}
+
+/* Highlight a product when it's targeted via fragment link */
+.product-card:target {
+  box-shadow: 0 0 0 6px rgba(255,81,0,0.18);
+  transform: translateY(-6px);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.product-card img {
+  border-radius: 8px;
+  max-height: 350px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.product-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.product-card p {
+  font-weight: bold;
+  color: var(--white);
+}
+
+/* Size & Quantity selectors always visible */
+.product-card select,
+.product-card input[type="number"] {
+  display: block;
+  width: 100%;
+  padding: 0.3rem;
+  margin: 0.3rem 0;
+  border-radius: 5px;
+  border: 1px solid var(--accent);
+  background: var(--blackish);
+  color: var(--white);
+}
+
+.product-card select:focus,
+.product-card input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent-dark);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+}
+
+.btn-success {
+  background-color: #673ab7;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btn-success:hover {
+  background-color: #5e35b1;
+}
+
+.btn-primary i,
+.btn-success i {
+  font-size: 1rem;
+}
+
+/* Headings */
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .roller-track {
+    width: calc(180px * 12);
+  }
+  .roller-item {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 992px) {
+  .roller {
+    height: 150px;
+  }
+  .roller-item {
+    width: 150px;
+    height: 150px;
+  }
+  .product-card h3 {
+    font-size: 1rem;
+  }
+  .product-card p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .roller {
+    height: 120px;
+  }
+  .roller-item {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 576px) {
+  .roller {
+    height: 100px;
+  }
+  .roller-item {
+    width: 100px;
+    height: 100px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 10px;
+  width: 100%;
+  height: 300px;
+  padding: 40px 60px;
+  color: #fff;
+}
+
+/* Blurred background */
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('watchinterface.jpg') center/cover no-repeat;
+  filter: blur(10px);  /* Strong blur */
+  z-index: 0;
+  opacity: 0.8; /* Slight transparency if you want */
+}
+
+/* Bring content above blur */
+.banner-text,
+.banner-image {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-text {
+  max-width: 50%;
+}
+
+.banner-text h2 {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.banner-text .highlight {
+  color:#ff5100; /* Akatsuki orange font */
+}
+
+.banner-text p {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.shop-button {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+.shop-button:hover {
+  background: #fff;
+  color: #000;
+}
+
+.banner-image img {
+  max-height: 250px;
+  border-radius: 8px;
+}
+
+/*about akatsuki*/
+.about-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap; /* So it stacks on mobile */
+}
+
+.about-image img {
+  width: 250px;   /* Adjust size as needed */
+  height: auto;
+  border-radius: 8px;
+}
+
+.about-text {
+  max-width: 400px;
+  text-align: left;
+}
+
+.about-text h3 {
+  font-family: 'Times New Roman', serif;  /* Elegant font like your example */
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  font-family: 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.6;
+}

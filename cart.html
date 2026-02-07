@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKATSUKI - My Cart & Wishlist</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .cart-item { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+    .cart-item-image { width: 100px; height: 100px; object-fit: cover; border-radius: 5px; }
+    .cart-item-details { flex: 1; }
+    .cart-item-price { font-weight: bold; color: #ff5100; font-size: 1.1rem; }
+    .remove-btn { background: #dc3545; border: none; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    .summary-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 20px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .summary-total { font-size: 1.3rem; font-weight: bold; color: #ff5100; }
+    .tab-button { background: rgba(255, 255, 255, 0.1); border: 2px solid transparent; color: white; padding: 10px 20px; cursor: pointer; border-radius: 5px; margin-right: 10px; transition: all 0.3s; }
+    .tab-button.active { border-color: #ff5100; background: rgba(255, 81, 0, 0.2); }
+    .empty-message { text-align: center; padding: 40px; color: #aaa; }
+    .checkout-btn { background: #ff5100; border: none; color: white; padding: 12px 30px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+    .checkout-btn:hover { background: #c14100; }
+    .continue-shopping { background: rgba(255, 81, 0, 0.2); border: 1px solid #ff5100; color: #ff5100; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="d-flex justify-content-between align-items-center p-3 px-4 shadow sticky-top bg-dark">
+    <a href="index.html" class="logo text-decoration-none">AKATSUKI</a>
+    <nav>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#shirt">Shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#tshirt">T-shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#pant">Pants</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#women">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="myorders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div>
+      <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-light btn-sm">Sign-up</a>
+    </div>
+  </header>
+
+  <div class="cart-container">
+    <h1 class="mb-4">My Shopping</h1>
+
+    <!-- TAB BUTTONS -->
+    <div class="mb-4">
+      <button class="tab-button active" onclick="switchTab('cart')"><i class="bi bi-cart-fill"></i> My Cart</button>
+      <button class="tab-button" onclick="switchTab('wishlist')"><i class="bi bi-heart-fill"></i> My Wishlist</button>
+    </div>
+
+    <!-- CART TAB -->
+    <div id="cartTab" class="tab-content">
+      <div class="row">
+        <div class="col-md-8">
+          <h3 class="mb-3">Cart Items</h3>
+          <div id="cartItems"></div>
+        </div>
+        <div class="col-md-4">
+          <div class="summary-box">
+            <h4 class="mb-3">Order Summary</h4>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="shipping">Free</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax</span>
+              <span id="tax">₹0</span>
+            </div>
+            <div class="summary-row" style="border: none; font-size: 1.2rem;">
+              <span>Total</span>
+              <span class="summary-total" id="total">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"><i class="bi bi-credit-card"></i> Proceed to Checkout</button>
+            <a href="index.html" class="continue-shopping"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST TAB -->
+    <div id="wishlistTab" class="tab-content" style="display: none;">
+      <h3 class="mb-3">Wishlist Items</h3>
+      <div id="wishlistItems"></div>
+      <a href="index.html" class="continue-shopping"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-light text-center p-4 mt-5">
+    <div class="container">
+      <p class="mb-1"><i class="bi bi-telephone"></i> Contact us: <a href="tel:+919999999999" class="text-light text-decoration-underline">+91-9999999999</a></p>
+      <p class="mb-1">
+        Follow us:
+        <a href="#" class="text-light text-decoration-underline">Instagram</a> |
+        <a href="#" class="text-light text-decoration-underline">Facebook</a> |
+        <a href="#" class="text-light text-decoration-underline">Twitter</a>
+      </p>
+      <p class="mb-0">&copy; 2025 AKATSUKI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Cart & Wishlist Management
+    const CART_KEY = 'akatsuki_cart';
+    const WISHLIST_KEY = 'akatsuki_wishlist';
+
+    // Get cart from localStorage
+    function getCart() {
+      const cart = localStorage.getItem(CART_KEY);
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    // Get wishlist from localStorage
+    function getWishlist() {
+      const wishlist = localStorage.getItem(WISHLIST_KEY);
+      return wishlist ? JSON.parse(wishlist) : [];
+    }
+
+    // Save cart
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Save wishlist
+    function saveWishlist(wishlist) {
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+      renderWishlist();
+    }
+
+    // Add to cart
+    function addToCart(productName, price, size, quantity, image) {
+      if (!size || size === 'Select Size') {
+        alert('Please select a size');
+        return;
+      }
+      const cart = getCart();
+      const existingItem = cart.find(item => item.name === productName && item.size === size);
+      if (existingItem) {
+        existingItem.quantity += parseInt(quantity);
+      } else {
+        cart.push({ name: productName, price: parseInt(price), size, quantity: parseInt(quantity), image });
+      }
+      saveCart(cart);
+      alert(`${productName} added to cart!`);
+    }
+
+    // Toggle wishlist (called from heart button)
+    function toggleWishlist(button) {
+      const productCard = button.closest('.product-card');
+      const productName = productCard.querySelector('h3').textContent;
+      const price = productCard.querySelector('p').textContent.replace('₹', '');
+      const image = productCard.querySelector('img').src;
+
+      const wishlist = getWishlist();
+      const existingIndex = wishlist.findIndex(item => item.name === productName);
+      
+      if (existingIndex > -1) {
+        wishlist.splice(existingIndex, 1);
+        button.classList.remove('active');
+      } else {
+        wishlist.push({ name: productName, price: parseInt(price), image });
+        button.classList.add('active');
+      }
+      saveWishlist(wishlist);
+    }
+
+    // Render cart items
+    function renderCart() {
+      const cart = getCart();
+      const cartItemsDiv = document.getElementById('cartItems');
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<div class="empty-message">Your cart is empty. <a href="index.html" class="continue-shopping">Shop now</a></div>';
+        updateSummary(0, 0, 0);
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div class="cart-item d-flex gap-3 align-items-center">
+            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+            <div class="cart-item-details">
+              <h5>${item.name}</h5>
+              <p class="mb-1">Size: <strong>${item.size}</strong></p>
+              <p class="mb-0 cart-item-price">₹${item.price}</p>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button onclick="updateQuantity(${index}, -1)" class="btn btn-sm btn-outline-light">-</button>
+              <input type="number" value="${item.quantity}" readonly style="width: 50px; text-align: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 5px;">
+              <button onclick="updateQuantity(${index}, 1)" class="btn btn-sm btn-outline-light">+</button>
+            </div>
+            <div class="text-right">
+              <p class="mb-1"><strong>₹${itemTotal}</strong></p>
+              <button onclick="removeFromCart(${index})" class="remove-btn"><i class="bi bi-trash"></i> Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      cartItemsDiv.innerHTML = html;
+      updateSummary(total);
+    }
+
+    // Render wishlist items
+    function renderWishlist() {
+      const wishlist = getWishlist();
+      const wishlistItemsDiv = document.getElementById('wishlistItems');
+
+      if (wishlist.length === 0) {
+        wishlistItemsDiv.innerHTML = '<div class="empty-message">Your wishlist is empty. <a href="index.html" class="continue-shopping">Add items</a></div>';
+        return;
+      }
+
+      let html = '<div class="row g-4">';
+      wishlist.forEach((item, index) => {
+        html += `
+          <div class="col-md-4">
+            <div class="product-card">
+              <img src="${item.image}" alt="${item.name}" class="img-fluid mb-2" style="height: 250px; object-fit: cover;">
+              <h5>${item.name}</h5>
+              <p class="cart-item-price">₹${item.price}</p>
+              <button class="btn btn-primary btn-sm w-100 mb-2" onclick="moveToCart(${index})"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+              <button class="btn btn-danger btn-sm w-100" onclick="removeFromWishlist(${index})"><i class="bi bi-trash"></i> Remove</button>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      wishlistItemsDiv.innerHTML = html;
+    }
+
+    // Update quantity
+    function updateQuantity(index, change) {
+      const cart = getCart();
+      cart[index].quantity += change;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart(cart);
+    }
+
+    // Remove from cart
+    function removeFromCart(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+    }
+
+    // Remove from wishlist
+    function removeFromWishlist(index) {
+      const wishlist = getWishlist();
+      wishlist.splice(index, 1);
+      saveWishlist(wishlist);
+    }
+
+    // Move from wishlist to cart
+    function moveToCart(index) {
+      const wishlist = getWishlist();
+      const item = wishlist[index];
+      const cart = getCart();
+      cart.push({ name: item.name, price: item.price, size: 'M', quantity: 1, image: item.image });
+      wishlist.splice(index, 1);
+      saveWishlist(wishlist);
+      saveCart(cart);
+      switchTab('cart');
+      alert(`${item.name} added to cart!`);
+    }
+
+    // Update summary
+    function updateSummary(subtotal) {
+      const tax = Math.round(subtotal * 0.05); // 5% tax
+      const total = subtotal + tax;
+      document.getElementById('subtotal').textContent = '₹' + subtotal;
+      document.getElementById('tax').textContent = '₹' + tax;
+      document.getElementById('total').textContent = '₹' + total;
+    }
+
+    // Switch tabs
+    function switchTab(tabName) {
+      document.getElementById('cartTab').style.display = tabName === 'cart' ? 'block' : 'none';
+      document.getElementById('wishlistTab').style.display = tabName === 'wishlist' ? 'block' : 'none';
+      
+      const buttons = document.querySelectorAll('.tab-button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (tabName === 'cart') renderCart();
+      if (tabName === 'wishlist') renderWishlist();
+    }
+
+    // Checkout
+    function checkout() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      alert(`Order placed! Total: ₹${subtotal + Math.round(subtotal * 0.05)}\n\nOrder will be processed soon.`);
+      localStorage.setItem(CART_KEY, JSON.stringify([]));
+      renderCart();
+    }
+
+    // Initial render
+    renderCart();
+
+    // Setup heart icon listeners in index.html
+    document.addEventListener('DOMContentLoaded', () => {
+      const wishlist = getWishlist();
+      const hearts = document.querySelectorAll('.wishlist-icon');
+      hearts.forEach(heart => {
+        const productName = heart.closest('.product-card').querySelector('h3').textContent;
+        if (wishlist.some(item => item.name === productName)) {
+          heart.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
